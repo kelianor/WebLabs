@@ -1,0 +1,183 @@
+$light-cell: #ebecd0;
+$dark-cell: #739552;
+$bg-color-dark: #302e2b;
+$bg-color-light: #ffffff;
+$text-color-dark: #ffffff;
+$text-color-light: #302e2b;
+$font-family-header: "Roboto Black";
+$font-family-text: "Roboto";
+$font-family-li: "Roboto";
+$button-gradient: linear-gradient(180deg, var(--color-green-300) 0%, var(--color-green-400) 100%);
+
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/Roboto/static/Roboto-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Roboto Black";
+    src: url("../fonts/Roboto/static/Roboto-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+.board {
+    border-collapse: collapse;
+
+    tr:nth-child(even) {
+        td:nth-child(even) {
+            background-color: $light-cell;
+        }
+
+        td:nth-child(odd) {
+            background-color: $dark-cell;
+        }
+    }
+
+    tr:nth-child(odd) {
+        td:nth-child(odd) {
+            background-color: $light-cell;
+        }
+
+        td:nth-child(even) {
+            background-color: $dark-cell;
+        }
+    }
+
+    td {
+        width: 80px;
+        height: 80px;
+        padding: 0px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+}
+
+.dark-rook {
+    background-image: url("../img/br.png");
+}
+
+.dark-knight {
+    background-image: url("../img/bn.png");
+}
+
+.dark-bishop {
+    background-image: url("../img/bb.png");
+}
+
+.dark-queen {
+    background-image: url("../img/bq.png");
+}
+
+.dark-king {
+    background-image: url("../img/bk.png");
+}
+
+.dark-pawn {
+    background-image: url("../img/bp.png");
+}
+
+.white-rook {
+    background-image: url("../img/wr.png");
+}
+
+.white-knight {
+    background-image: url("../img/wn.png");
+}
+
+.white-bishop {
+    background-image: url("../img/wb.png");
+}
+
+.white-queen {
+    background-image: url("../img/wq.png");
+}
+
+.white-king {
+    background-image: url("../img/wk.png");
+}
+
+.white-pawn {
+    background-image: url("../img/wp.png");
+}
+
+body {
+    @media (prefers-color-scheme: dark) {
+        background-color: $bg-color-dark;
+        color: $text-color-dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+        background-color: $bg-color-light;
+        color: $text-color-light;
+    }
+}
+
+
+
+p {
+    font-family: $font-family-text;
+}
+
+li {
+    font-family: $font-family-li;
+}
+
+.content {
+    text-align: justify;
+    max-width: 800px;
+    width: auto;
+    margin: 20px auto;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: $font-family-header;
+        text-align: center;
+    }
+
+
+    .board {
+        margin: 20px auto;
+    }
+}
+
+.play-block
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+@mixin button($bg-color, $text-color, $pad-px)
+{
+    font-family: Arial, Helvetica, sans-serif;
+    padding: $pad-px;
+    background-color: $bg-color;
+    color: $text-color;
+    border-radius: $pad-px;
+    border: none;
+    text-decoration: none;
+}			
+
+.play-button-1
+{
+    @include button(#c905a8, #ffffff, 8px)
+}
+.play-button-2
+{
+    @include button(#060505, #c96705, 12px)
+}
+.play-button-3
+{
+    @include button(#960303, #ffffff, 4px)
+}
